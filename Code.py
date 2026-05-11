@@ -103,9 +103,9 @@ def run_eda(df_raw: pd.DataFrame, df_enc: pd.DataFrame) -> None:
  
     # Score distribution 
     ax = axes[0]
-    ax.hist(df_enc["Exam_Score"], bins=30, color="#2563EB", edgecolor="white", alpha=0.85, linewidth=0.5)
+    ax.hist(df_enc["Exam_Score"], bins=30, color="#6B08C2", edgecolor="white", alpha=0.85, linewidth=0.5)
     ax.axvline(df_enc["Exam_Score"].mean(), color="#DC2626", linestyle="", linewidth=1.5, label=f"Mean = {df_enc['Exam_Score'].mean():.1f}")
-    ax.axvline(df_enc["Exam_Score"].median(), color="#EA580C", linestyle=":", linewidth=1.5, label=f"Median = {df_enc['Exam_Score'].median():.1f}")
+    ax.axvline(df_enc["Exam_Score"].median(), color="#0A9C16", linestyle=":", linewidth=1.5, label=f"Median = {df_enc['Exam_Score'].median():.1f}")
     ax.set_xlabel("Exam Score")
     ax.set_ylabel("Count")
     ax.set_title("Distribution of Exam Scores", fontweight="bold")
@@ -218,8 +218,8 @@ def plot_feature_importance(reg_models: dict, feature_names: list) -> None:
  
     fig, ax = plt.subplots(figsize=(10, 5))
     x, w = np.arange(top_n), 0.35
-    ax.bar(x - w/2, dt_vals, w, label="Decision Tree", color="#EA580C", alpha=0.85)
-    ax.bar(x + w/2, rf_vals, w, label="Random Forest", color="#2563EB", alpha=0.85)
+    ax.bar(x - w/2, dt_vals, w, label="Decision Tree", color="#5F02A7", alpha=0.85)
+    ax.bar(x + w/2, rf_vals, w, label="Random Forest", color="#088B27", alpha=0.85)
     ax.set_xticks(x)
     ax.set_xticklabels([f.replace("_", "\n") for f in top_feats], fontsize=8)
     ax.set_ylabel("Feature Importance")
@@ -244,8 +244,8 @@ def plot_predictions(reg_models, clf_models, X_test, y_test, Xc_test, yc_test) -
     fig, axes = plt.subplots(1, 3, figsize=(15, 4))
  
     for ax, (name, col) in zip(axes[:2], [
-        ("Random Forest", "#2563EB"),
-        ("Linear Regression", "#16A34A"),
+        ("Random Forest", "#088B27"),
+        ("Linear Regression", "#C00202"),
     ]):
         pred = reg_models[name].predict(X_test)
         ax.scatter(y_test, pred, alpha=0.25, s=12, color=col)
